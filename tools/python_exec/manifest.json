@@ -1,0 +1,37 @@
+{
+  "name": "python_exec",
+  "description": "在隔离沙箱里执行一段 Python 代码并返回 print 输出。沙箱断网，只能访问电商系统 API；已预装 shop 模块：from shop import list_vip_users, send_coupon, campaign_info（面额由服务端按活动配置决定）。批量查询、过滤、循环发券都写在一段代码里一次执行，用 print 输出汇总结果。",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "code": {
+        "type": "string",
+        "description": "要执行的完整 Python 代码，结果用 print 输出（只看汇总，不要逐条打印）"
+      },
+      "purpose": {
+        "type": "string",
+        "description": "这段代码要做什么，一句话，写进审计日志"
+      },
+      "dry_run": {
+        "type": "boolean",
+        "description": "可选，默认 false。true=只读凭证（预览/分析用），发券会被拒绝"
+      }
+    },
+    "required": [
+      "code"
+    ],
+    "additionalProperties": false
+  },
+  "sideEffect": true,
+  "sandbox": true,
+  "env": "sbx",
+  "image": "agent-tools/python-exec:0.1",
+  "sandboxNetwork": "agent-sbx",
+  "sandboxEnv": [
+    "SHOP_URL",
+    "SHOP_TOKEN"
+  ],
+  "sandboxEnvDryRun": {
+    "SHOP_TOKEN": "SHOP_TOKEN_RO"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "recovery_score",
+  "description": "对资产包逐户跑回款评分卡（逾期时长×画像×抵押×诉讼），返回A/B/C/D分层、预计回款率区间、建议报价区间及重点户。数字由评分卡代码计算。只读。",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "package_id": { "type": "string", "description": "资产包编号" },
+      "target_irr": { "type": "number", "description": "可选，目标收益率，默认 0.20" }
+    },
+    "required": ["package_id"]
+  },
+  "sideEffect": false, "sandbox": false, "env": "plain",
+  "image": "registry.internal/tools/recovery-score:0.1"
+}

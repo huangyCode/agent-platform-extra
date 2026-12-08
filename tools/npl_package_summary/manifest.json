@@ -1,0 +1,7 @@
+{
+  "name": "npl_package_summary",
+  "description": "查资产包概况：出让方、资产类型、户数、本金、户均本金、平均逾期天数、逾期超2年占比、抵押/已判决户数、挂牌价及占本金比。不传包号则列出全部可评估的包。只读。",
+  "inputSchema": { "type": "object", "properties": {
+    "package_ids": { "type": "array", "items": { "type": "string" }, "description": "资产包编号列表，如 [\"PKG-B01\",\"PKG-B02\"]；不传则列出全部包" } } },
+  "sideEffect": false, "sandbox": false, "env": "plain", "image": "registry.internal/tools/npl-package-summary:0.1"
+}

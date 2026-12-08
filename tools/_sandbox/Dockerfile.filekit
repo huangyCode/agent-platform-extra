@@ -1,0 +1,17 @@
+# 文件类沙箱工具共用镜像（file_parse 解析 / python_data 数据处理），按 TOOL 构建不同 tag：
+#   docker build -f tools/_sandbox/Dockerfile.filekit --build-arg TOOL=file_parse  -t agent-tools/file-parse:0.1 .
+#   docker build -f tools/_sandbox/Dockerfile.filekit --build-arg TOOL=python_data -t agent-tools/python-data:0.1 .
+# 依赖层在前，两个 tag 共用缓存。运行时挂 agent-files 网络（只通对象存储）。
+FROM python:3.13-slim-bookworm
+RUN pip install --no-cache-dir pandas==2.2.3 openpyxl==3.1.5 xlrd==2.0.1 tabulate==0.9.0 \
+      pymupdf==1.25.1 python-docx==1.1.2 matplotlib==3.9.3
+ARG TOOL
+WORKDIR /app
+COPY runner/errors.py /app/errors.py
+COPY tools/_sandbox/entrypoint.py /app/entrypoint.py
+COPY tools/_sandbox/apfiles.py /usr/local/lib/python3.13/site-packages/apfiles.py
+COPY tools/${TOOL}/handler.py /tool/handler.py
+COPY tools/${TOOL}/manifest.json /tool/manifest.json
+ENV TOOL_DIR=/tool PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR=/tmp/mpl HOME=/tmp
+USER 65534:65534
+ENTRYPOINT ["python", "/app/entrypoint.py"]

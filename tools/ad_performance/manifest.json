@@ -1,0 +1,9 @@
+{
+  "name": "ad_performance",
+  "description": "查投放效果对比（近3天 vs 前7天）。level=channel 按渠道；level=campaign 按计划（需传 channel）；level=daily 看某计划逐日 CVR（需传 channel 和 campaign）。变化率字段 *_chg_pct 单位 %。只读。",
+  "inputSchema": { "type": "object", "properties": {
+    "level": { "type": "string", "enum": ["channel", "campaign", "daily"] },
+    "channel": { "type": "string", "description": "渠道：抖音 / 微信 / 快手" },
+    "campaign": { "type": "string", "description": "计划名（level=daily 时必填）" } }, "required": ["level"] },
+  "sideEffect": false, "sandbox": false, "env": "plain", "image": "registry.internal/tools/ad-performance:0.1"
+}

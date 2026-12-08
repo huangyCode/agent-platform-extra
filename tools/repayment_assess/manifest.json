@@ -1,0 +1,8 @@
+{
+  "name": "repayment_assess",
+  "description": "还款评估评分卡。传 debt_id：返回该户能力/意愿/稳定性/风险分项、能力0/1、意愿0/1、A~E档与还款概率区间、四象限、处置建议及每条加减分证据。传 package_id：返回全包四象限分布与催收资源建议。分数由代码计算。只读。",
+  "inputSchema": { "type": "object", "properties": {
+      "debt_id": { "type": "string", "description": "债权编号（逐人评估）" },
+      "package_id": { "type": "string", "description": "资产包编号（全包分流）" } } },
+  "sideEffect": false, "sandbox": false, "env": "plain", "image": "registry.internal/tools/repayment-assess:0.1"
+}

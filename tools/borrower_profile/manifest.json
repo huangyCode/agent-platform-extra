@@ -1,0 +1,6 @@
+{
+  "name": "borrower_profile",
+  "description": "查单个债务人的脱敏画像：债务信息 + App 语义信号（各类 App 个数）+ 区县级常驻地与稳定度。不返回原始 App 清单、坐标或联系人。只读。",
+  "inputSchema": { "type": "object", "properties": { "debt_id": { "type": "string", "description": "债权编号，如 PKG-B01-0001" } }, "required": ["debt_id"] },
+  "sideEffect": false, "sandbox": false, "env": "plain", "image": "registry.internal/tools/borrower-profile:0.1"
+}

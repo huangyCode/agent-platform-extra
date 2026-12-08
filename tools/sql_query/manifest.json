@@ -1,0 +1,20 @@
+{
+  "name": "sql_query",
+  "description": "只读查询数据仓库（TiDB / MySQL 语法）。可用 SELECT table_name, column_name, column_type FROM information_schema.columns WHERE table_schema = DATABASE() 查看表结构。只允许 SELECT，超时 30s。",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "sql": {
+        "type": "string",
+        "description": "只读 SELECT 语句"
+      }
+    },
+    "required": [
+      "sql"
+    ]
+  },
+  "sideEffect": false,
+  "sandbox": false,
+  "env": "plain",
+  "image": "registry.internal/tools/sql-query:0.1"
+}

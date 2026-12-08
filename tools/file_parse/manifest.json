@@ -1,0 +1,24 @@
+{
+  "name": "file_parse",
+  "description": "平台系统工具（不绑定给智能体，由 worker 的 parse_file 内置工具调用）：在沙箱里解析用户上传的文件。表格给出各工作表的列名、行数和前几行预览；PDF 逐页抽文字，没有文字层的页（扫描件/图纸）渲染成图片交给视觉模型；Word 抽段落和表格；文本类直接返回内容。",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "url": {"type": "string", "description": "文件的只读预签名地址（沙箱网络内可达）"},
+      "name": {"type": "string", "description": "原始文件名"},
+      "mime_type": {"type": "string"},
+      "sheet": {"type": "string", "description": "只看某个工作表（表格文件）"},
+      "pages": {"type": "string", "description": "只看某几页，如 1-3 或 2（PDF）"},
+      "max_rows": {"type": "integer", "minimum": 1, "maximum": 200, "description": "表格预览行数，默认 20"}
+    },
+    "required": ["url", "name"],
+    "additionalProperties": false
+  },
+  "sideEffect": false,
+  "sandbox": true,
+  "env": "sbx",
+  "image": "agent-tools/file-parse:0.1",
+  "sandboxNetwork": "agent-files",
+  "sandboxMemoryMB": 1024,
+  "sandboxTmpMB": 128
+}

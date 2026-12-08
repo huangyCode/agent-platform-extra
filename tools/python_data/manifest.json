@@ -1,0 +1,28 @@
+{
+  "name": "python_data",
+  "description": "在隔离沙箱里执行 Python 做数据处理（统计、归类、透视、清洗、出图），已装 pandas / openpyxl / matplotlib，pd 和 apfiles 无需 import。读文件直接用文件编号：pd.read_excel(\"FIL…\") 或 apfiles.read_table(\"FIL…\")。要交给用户的结果用相对路径保存即可（如 df.to_excel(\"汇总.xlsx\", index=False)、plt.savefig(\"图.png\")），工具结果的 output_files 会返回新文件编号。沙箱断网。用 print 输出汇总，不要逐行打印大表。",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "code": {
+        "type": "string",
+        "description": "完整的 Python 代码，汇总结果用 print 输出"
+      },
+      "purpose": {
+        "type": "string",
+        "description": "这段代码要做什么，一句话，写进审计日志"
+      }
+    },
+    "required": [
+      "code"
+    ],
+    "additionalProperties": false
+  },
+  "sideEffect": false,
+  "sandbox": true,
+  "env": "sbx",
+  "image": "agent-tools/python-data:0.1",
+  "sandboxNetwork": "agent-files",
+  "sandboxMemoryMB": 1024,
+  "sandboxTmpMB": 128
+}

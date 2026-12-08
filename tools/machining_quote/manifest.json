@@ -1,0 +1,96 @@
+{
+  "name": "machining_quote",
+  "description": "机加工零件报价（演示价目表，确定性计算）：按材料、外形尺寸（mm）、数量、表面处理、热处理、公差和加工特征算毛坯重量、材料费、工时费、表面/热处理费、开机费分摊和数量折扣，返回单价、总价、交期和计算明细。参数先从图纸里读出来再调用；读不到的不要编，留空并在回复里列为待确认。只读。",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "part_name": {
+        "type": "string",
+        "description": "零件名称，如 法兰盘"
+      },
+      "drawing_no": {
+        "type": "string",
+        "description": "图号"
+      },
+      "material": {
+        "type": "string",
+        "description": "材料牌号，如 Q235 / 45#钢 / 40Cr / 304不锈钢 / 6061铝"
+      },
+      "shape": {
+        "type": "string",
+        "enum": [
+          "disc",
+          "shaft",
+          "block"
+        ],
+        "description": "外形：disc=盘/法兰/环（外径+内径+厚度），shaft=轴（直径+长度），block=块（长宽高）"
+      },
+      "outer_diameter": {
+        "type": "number",
+        "description": "外径 mm（disc / shaft）"
+      },
+      "inner_diameter": {
+        "type": "number",
+        "description": "内孔径 mm（disc，没有填 0）"
+      },
+      "thickness_or_length": {
+        "type": "number",
+        "description": "厚度（disc）或长度（shaft / block）mm。图纸上找不到就不要填，先问用户"
+      },
+      "width": {
+        "type": "number",
+        "description": "宽 mm（block）"
+      },
+      "height": {
+        "type": "number",
+        "description": "高 mm（block）"
+      },
+      "quantity": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "数量（件）"
+      },
+      "surface_treatment": {
+        "type": "string",
+        "description": "表面处理：热镀锌 / 发黑 / 镀锌 / 阳极氧化 / 喷涂 / 无"
+      },
+      "heat_treatment": {
+        "type": "string",
+        "description": "热处理：调质 / 淬火 / 无（材料栏写了'调质'也填这里）"
+      },
+      "tolerance": {
+        "type": "string",
+        "description": "最严公差，如 ±0.1 / ±0.05 / h7 / IT7"
+      },
+      "holes": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "钻孔个数（如 8×Φ18 填 8；中心大孔算内孔径，不算钻孔）"
+      },
+      "keyways": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "键槽个数（图上标了'键槽 14×5.5×60'这类就是 1 个）"
+      },
+      "drawing_weight_kg": {
+        "type": "number",
+        "description": "图纸标题栏标注的单重 kg（有就填，用来核对尺寸算出的重量）"
+      },
+      "dimensions_confirmed": {
+        "type": "boolean",
+        "description": "用户已确认尺寸无误（尺寸与图纸单重对不上被拒后，经用户确认再带 true 重试）"
+      }
+    },
+    "required": [
+      "material",
+      "shape",
+      "quantity",
+      "holes",
+      "keyways"
+    ]
+  },
+  "sideEffect": false,
+  "sandbox": false,
+  "env": "plain",
+  "image": "registry.internal/tools/machining-quote:0.1"
+}

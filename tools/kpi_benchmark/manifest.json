@@ -1,0 +1,19 @@
+{
+  "name": "kpi_benchmark",
+  "description": "查询广告投放行业基准（CTR/CVR/CPA 的 P25/P50/P75 分位）。传入实际指标时同时返回每项指标在行业中的位置判定。只读。",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "industry": { "type": "string", "description": "行业：电商 / 游戏 / 教育 / 金融" },
+      "channel": { "type": "string", "description": "渠道：抖音 / 微信 / 快手 / 百度" },
+      "ctr": { "type": "number", "description": "可选，实际点击率（%），如 2.1" },
+      "cvr": { "type": "number", "description": "可选，实际转化率（%），如 3.2" },
+      "cpa": { "type": "number", "description": "可选，实际单次转化成本（元）" }
+    },
+    "required": ["industry", "channel"]
+  },
+  "sideEffect": false,
+  "sandbox": false,
+  "env": "plain",
+  "image": "registry.internal/tools/kpi-benchmark:0.1"
+}

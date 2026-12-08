@@ -1,0 +1,16 @@
+{
+  "name": "web_search",
+  "description": "联网搜索（Bing cn.bing.com，支持中文），返回前 N 条结果的标题与摘要。失败时降级内置语料。",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "query": { "type": "string", "description": "搜索关键词" },
+      "top_n": { "type": "integer", "description": "返回条数，默认 3" }
+    },
+    "required": ["query"]
+  },
+  "sideEffect": false,
+  "sandbox": false,
+  "env": "plain",
+  "image": "registry.internal/tools/web-search:0.1"
+}
